@@ -46,13 +46,17 @@ uv run fastmcp dev main.py
 
 설정 파일에 아래 내용을 추가합니다. **프로젝트 경로는 본인 환경에 맞게 수정**하세요.
 
+> **중요**: Claude Desktop은 터미널의 PATH 환경변수를 사용하지 않습니다. `command`에는 반드시 **전체 경로**를 입력해야 합니다.
+>
+> `uv` 전체 경로 확인: 터미널에서 `which uv` 실행
+
 #### macOS 예시
 
 ```json
 {
   "mcpServers": {
     "my-mcp-server": {
-      "command": "uv",
+      "command": "/full/path/to/uv",
       "args": ["run", "--directory", "/Users/사용자이름/projects/fastmcp-labs", "python", "main.py"]
     }
   }
@@ -61,11 +65,13 @@ uv run fastmcp dev main.py
 
 #### Windows 예시
 
+`uv` 전체 경로 확인: 명령 프롬프트에서 `where uv` 실행
+
 ```json
 {
   "mcpServers": {
     "my-mcp-server": {
-      "command": "uv",
+      "command": "C:\\full\\path\\to\\uv.exe",
       "args": ["run", "--directory", "C:\\Users\\사용자이름\\projects\\fastmcp-labs", "python", "main.py"]
     }
   }
@@ -86,11 +92,11 @@ uv run fastmcp dev main.py
 {
   "mcpServers": {
     "my-mcp-server": {
-      "command": "uv",
+      "command": "/full/path/to/uv",
       "args": ["run", "--directory", "/path/to/fastmcp-labs", "python", "main.py"]
     },
     "another-server": {
-      "command": "uv",
+      "command": "/full/path/to/uv",
       "args": ["run", "--directory", "/path/to/another-project", "python", "main.py"]
     }
   }
